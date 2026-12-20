@@ -21,13 +21,23 @@ Azure Data Factory, Databricks, PySpark, Spark SQL, SQL, ADLS Gen2, Azure Synaps
 
 A static site built with plain HTML, CSS, and JavaScript and hosted on GitHub Pages. No frameworks and no database. The only build step is the optional blog script.
 
-- Apple-style design with a **dark and light theme** (the visitor's choice is remembered)
-- Project carousel with keyboard and swipe support
+- **1-bit desktop design**: dithered skies, windows with title bars, hard shadows, square corners, and monospace labels, in a **light and dark theme** (the visitor's choice is remembered)
+- A pink "desktop" on the home page where overlapping windows link to each project, with a live clock and charts counted from the project tags
+- Typed hero headline, a project carousel with keyboard and swipe support, and a case study page for each project
 - **Booking calendar** on the contact page that shows the days I am free, in the visitor's own time zone. Visitors can browse 12 months ahead; months with no times say so
 - **Private availability editor** (`admin.html`, kept on my computer and never published): pick days and hours, press Publish, and the calendar updates. No database needed
-- **Blog** written in Markdown, with cover images, scroll animations, and link previews that look good when shared on LinkedIn. The home page shows the latest posts automatically
-- Cursor, hover, and scroll effects that switch off for visitors who prefer reduced motion
+- **Blog** written in Markdown, with cover images, reading time, scroll animations, and link previews that look good when shared on LinkedIn. The home page shows the latest posts automatically
+- Typing, pointer, hover, and scroll effects that switch off for visitors who prefer reduced motion
 - Contact form that delivers messages to my inbox, so my email address is never published on the page
+
+## Design
+
+The look is called "1-bit desktop", inspired by typesafe.ai: a retro desktop with dithered clouds, windows with title bars, small monospace labels, and very large, tightly set headlines. Every decision is written down in [`design-system/DESIGN.md`](design-system/DESIGN.md), and the same values are in [`design-system/tokens.json`](design-system/tokens.json).
+
+- **Colours**: ink `#1e1e1e`, paper `#fefefe`, and a pink `#e48ba1` "desktop" that stays pink in both themes. Sky, blush, and lilac colour the dithered graphics, and four chip colours (blue, green, brown, crimson) label the tools.
+- **Type**: Inter Tight for headlines and body text, JetBrains Mono for labels and window titles. Both load from Google Fonts.
+- **Shapes**: no rounded corners, 2px borders, and hard offset shadows instead of blurs.
+- **One source of truth**: the tokens are in section 1 of `style.css`. Change a token there and the whole site follows, in both themes.
 
 ## Project structure
 
@@ -35,21 +45,27 @@ A static site built with plain HTML, CSS, and JavaScript and hosted on GitHub Pa
 edutanvir.github.io/
 ├── index.html                 Home page (its "From the blog" cards update automatically)
 ├── contact.html               Booking calendar and contact form
-├── style.css                  Design system, themes, calendar, and blog styles
-├── script.js                  Theme switch, effects, carousel, and contact form
+├── style.css                  Design tokens, light and dark themes, windows, calendar, and blog styles
+├── script.js                  Theme switch, hero typing, carousel, dithered graphics, charts, and contact form
 ├── booking.js                 Booking calendar
 ├── availability.json          The days and times I am free (the editor below updates this)
 ├── admin.html                 Private availability editor (in .gitignore: stays on my computer)
 ├── admin.js                   Logic for the editor (in .gitignore too)
+├── minemind_architecture.py   Animated MineMind architecture diagram (run it with Python)
 ├── case-studies/
 │   ├── energy-data-lakehouse.html
 │   ├── oil-gas-analytics.html
-│   └── nyc-taxi.html
+│   ├── nyc-taxi.html
+│   └── minemind.html
 ├── blog/                      Generated pages (do not edit by hand)
 │   ├── index.html
 │   ├── paradox-to-practice.html
 │   ├── same-logic-different-syntax.html
 │   └── images/                Cover and article images
+├── design-system/
+│   ├── DESIGN.md              The design decisions in one place
+│   └── tokens.json            Colours, fonts, and shapes as design tokens
+├── signature/                 Pictures used by my email signature
 ├── _posts-src/                My posts, written in Markdown
 ├── _tools/
 │   └── build_blog.py          Turns the Markdown into blog pages
@@ -115,9 +131,13 @@ Edit `availability.json` on GitHub (open the file, click the pencil icon, then *
 
 LinkedIn remembers old previews. To refresh one, paste the link into the [Post Inspector](https://www.linkedin.com/post-inspector/).
 
+## Email signature images
+
+The `signature/` folder holds the pictures used by my HTML email signature: my photo, the social icons, and a dithered strip. Email apps load them from `https://edutanvir.github.io/signature/`, so do not rename or delete files in that folder without updating the signature.
+
 ## Theme
 
-The site opens in dark mode on a first visit. To follow the visitor's device setting instead, see the comment in the small script at the top of each page's `<head>`.
+The site opens in light mode on a first visit, then remembers the visitor's choice in their browser. To follow the visitor's device setting instead, see the comment in the small script at the top of each page's `<head>`.
 
 ## Run it locally
 
@@ -130,13 +150,10 @@ python3 -m http.server 8000
 ## Connect
 
 - GitHub: [@edutanvir](https://github.com/edutanvir)
+- LinkedIn: [Md Tanvir Ahmed](https://www.linkedin.com/in/tanvir-de/)
 - Contact form: [edutanvir.github.io/contact.html](https://edutanvir.github.io/contact.html)
 
-## License
-
----
-
-## Copyright and License
+## Copyright and license
 
 Copyright © 2026 Md Tanvir Ahmed. All Rights Reserved.
 
