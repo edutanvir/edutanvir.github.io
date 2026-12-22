@@ -3166,7 +3166,7 @@ h3 {
 .logo-mark img {
     border: 0;
     border-radius: 0;
-    filter: grayscale(1) contrast(1.15);
+    filter: none;
     transition: filter 0.3s;
 }
 
@@ -3387,7 +3387,6 @@ h3 {
     border: 2px solid var(--edge);
     border-radius: 0;
     box-shadow: none;
-    filter: grayscale(1) contrast(1.15);
 }
 
 .toc a {
